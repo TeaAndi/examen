@@ -1,0 +1,9 @@
+.center {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 0;
+}
+.error {
+  color: var(--ion-color-danger);
+  margin-bottom: 1rem;
+}

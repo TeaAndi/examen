@@ -1,0 +1,36 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Usuarios</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Usuarios</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="ion-padding">
+    <ng-container *ngIf="(loading$ | async); else loaded">
+      <div class="center"><ion-spinner name="dots"></ion-spinner></div>
+    </ng-container>
+
+    <ng-template #loaded>
+      <div *ngIf="(error$ | async) as err">
+        <p class="error">{{ err }}</p>
+        <ion-button expand="block" (click)="usuariosService.refresh()">Reintentar</ion-button>
+      </div>
+
+      <ion-list *ngIf="(users$ | async) as users">
+        <ion-item *ngFor="let u of users" (click)="openDetalle(u)">
+          <ion-label>
+            <h2>{{ u.name }}</h2>
+            <p>{{ u.email }}</p>
+            <p>{{ u.address.city }} — {{ u.company.name }}</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </ng-template>
+  </div>
+</ion-content>

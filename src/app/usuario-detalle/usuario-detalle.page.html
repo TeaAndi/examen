@@ -1,0 +1,29 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Detalle Usuario</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div *ngIf="!user">
+    <p>No se encontraron datos del usuario.</p>
+    <ion-button (click)="goBack()">Volver</ion-button>
+  </div>
+
+  <div *ngIf="user">
+    <h2>{{ user.name }}</h2>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+    <p><strong>Teléfono:</strong> {{ user.phone }}</p>
+    <p><strong>Sitio web:</strong> {{ user.website }}</p>
+
+    <h3>Dirección</h3>
+    <p>{{ user.address.street }}, {{ user.address.suite }}</p>
+    <p>{{ user.address.city }}, {{ user.address.zipcode }}</p>
+
+    <h3>Compañía</h3>
+    <p><strong>{{ user.company.name }}</strong></p>
+    <p><em>{{ user.company.catchPhrase }}</em></p>
+
+    <ion-button expand="block" (click)="goBack()">Volver al listado</ion-button>
+  </div>
+</ion-content>
